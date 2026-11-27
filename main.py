@@ -10,19 +10,6 @@ from game.models import Food, Medicine
 from game.tamagochi import SimpleTamagochi
 
 
-def clear_screen() -> None:
-    """Очистка экрана
-
-    :raises OSError: если команду очистки невозможно запустить.
-    """
-    # Windows
-    if os.name == 'nt':
-        subprocess.run(['cmd', '/c', 'cls'], check=False)
-    # Linux/macOS
-    else:
-        subprocess.run(['clear'], check=False)
-
-
 def main() -> None:
     """Инициализация и запуск основоного цикла игры
 
@@ -93,7 +80,7 @@ def main() -> None:
                 print('Сессия завершена, вы победили!')
                 break
 
-            clear_screen()
+            os.system('clear')
             output = ''
 
             match selected_action:
